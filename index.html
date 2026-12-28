@@ -574,7 +574,7 @@
   var TR_SMALL = 'onnx-community/whisper-small';
   var TR_MODELS = [
     { id: 'onnx-community/whisper-large-v3-turbo', label: 'Large v3 Turbo (เร็ว ใช้การ์ดจอ ~1.5 GB)', gpu: true },
-    { id: 'local', label: 'แม่นยำสูงสุด (Whisper Studio ในเครื่องนี้)', local: true },
+    { id: 'local', label: 'Large v3 ตัวเต็ม (แม่นสุด ต้องเปิด Whisper Studio ไว้)', local: true },
     { id: 'onnx-community/whisper-small', label: 'Small (เร็วกว่า ~250 MB)', gpu: false },
     { id: 'onnx-community/whisper-base', label: 'Base (เบาสุด ~80 MB ทดลอง)', gpu: false }
   ];
@@ -635,7 +635,10 @@
     var sel = $('trModel');
     var done = function (gpu, f16) {
       TR.gpu = gpu ? { f16: f16 } : null;
-      sel.innerHTML = TR_MODELS.map(function (m) { return '<option value="' + m.id + '"' + (m.gpu && !gpu ? ' disabled' : '') + '>' + esc(m.label) + (m.gpu && !gpu ? ' (เครื่องนี้ไม่มี WebGPU)' : '') + '</option>'; }).join('');
+      var opt = function (m) { return '<option value="' + m.id + '"' + (m.gpu && !gpu ? ' disabled' : '') + '>' + esc(m.label) + (m.gpu && !gpu ? ' (เครื่องนี้ไม่มี WebGPU)' : '') + '</option>'; };
+      // แบ่งกลุ่มตามว่าต้องลงโปรแกรมไหม ทุกตัวถอดเสียงในเครื่อง ไม่มีตัวไหนอัปโหลดเสียง
+      sel.innerHTML = '<optgroup label="ใช้ได้ทันที (ในเบราว์เซอร์)">' + TR_MODELS.filter(function (m) { return !m.local; }).map(opt).join('') + '</optgroup>'
+        + '<optgroup label="แม่นสุด (ต้องลง Whisper Studio)">' + TR_MODELS.filter(function (m) { return m.local; }).map(opt).join('') + '</optgroup>';
       sel.onchange = trModelNote;
       sel.value = gpu ? TR_MODELS[0].id : TR_SMALL;
       TR.gpuNote = gpu ? 'ใช้การ์ดจอผ่าน WebGPU ได้ ครั้งแรกต้องโหลดโมเดลราว 1.5 GB แล้วเครื่องจะจำไว้ ภาษาไทยแม่นน้อยกว่า Large v3 ใน Whisper Studio เล็กน้อย'
