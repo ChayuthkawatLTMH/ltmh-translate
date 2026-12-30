@@ -470,6 +470,12 @@
     .os-top-in { padding: 0; } .os-top p { color: var(--muted); }
     .brand img { filter: brightness(0); } .brand i { background: #999; }
   }
+  /* ---------- ปุ่มบ้านในหัวทุกหน้า: คอมอยู่ชิดหุ่น มือถืออยู่หน้าสุดของแถวปุ่ม จึงอยู่ที่เดิมทุกหน้า ---------- */
+  .hd-home { order: -1; flex: none; box-sizing: border-box; width: 46px; height: 46px; padding: 0; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.55); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; }
+  .hd-home:hover { background: rgba(255,255,255,0.14); }
+  .hd-home:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  @media (min-width: 900px) { .hd-home { order: 9; } }
+  @media print { .hd-home { display: none; } }
 </style>
 </head>
 <body>
@@ -483,6 +489,7 @@
       <p id="trSub">ถอดเสียงวิดีโอในเครื่องคุณ แปลซับ และหา TC</p>
     </div>
     <div class="hd-btns">
+      <a class="hd-home" href="https://tinyurl.com/ltmh-studios" title="กลับหน้าแรกของแอป" aria-label="กลับหน้าแรกของแอป"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8"></path><path d="M5 9.5V20a1 1 0 001 1h12a1 1 0 001-1V9.5"></path><path d="M9.5 21v-6h5v6"></path></svg></a>
       <label class="os-new tr-open" for="trFile">เปิดวิดีโอ</label>
       <input type="file" id="trFile" accept="video/*,audio/*" class="hidden">
       <label class="os-admin tr-open" for="trSrt">นำเข้า .srt</label>
